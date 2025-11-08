@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayushyaa Foods & Naturals - Back to Roots, 100% Natural</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #9FC98D;
+            --dark-green: #4a7c59;
+            --light-green: #e8f5e9;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #ddd;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fafafa;
+        }
+
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--dark-green);
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+            color: var(--dark-green);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light-green) 0%, white 100%);
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            background: var(--primary-green);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 3rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid var(--primary-green);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .category-tab.active,
+        .category-tab:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--light-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-green);
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--dark-green);
+        }
+
+        .product-weight {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--dark-green);
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--primary-green);
+            background: white;
+            color: var(--primary-green);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .cart-total {
+            padding: 1.5rem;
+            background: var(--light-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background: var(--dark-green);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-green);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            padding: 3rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-green);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 2rem 5%;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dark-green);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: none;
+            animation: slideInRight 0.3s ease;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <img src="https://z-cdn-media.chatglm.cn/files/15146e83-01d6-49f9-b369-a5aa9a704258_Logo.jpg?auth_key=1862525299-69b44bba6e5c40dfae736860afa0b166-0-577a69900cf7a20faaef3eaa6ab39ec2" alt="Ayushyaa Logo">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                    <div class="cart-icon" onclick="openCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                </li>
+            </ul>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Back to Roots</h1>
+        <p class="tagline">100% Natural Foods & Herbal Care</p>
+        <a href="#products" class="cta-button">Explore Products</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="categories" id="products">
+        <h2 class="section-title">Our Natural Products</h2>
+        <div class="category-tabs">
+            <div class="category-tab active" onclick="filterProducts('all')">All Products</div>
+            <div class="category-tab" onclick="filterProducts('foods')">Foods</div>
+            <div class="category-tab" onclick="filterProducts('naturals')">Naturals</div>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-info">
+            <div class="contact-card">
+                <i class="fas fa-phone"></i>
+                <h3>Phone</h3>
+                <p>+91 99493 49934</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-envelope"></i>
+                <h3>Email</h3>
+                <p>ayushyaafoods@gmail.com</p>
+            </div>
+            <div class="contact-card">
+                <i class="fab fa-instagram"></i>
+                <h3>Instagram</h3>
+                <p>@ayushyaa_foods</p>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Address</h3>
+                <p>8 - 3 - 231/C147, Sri Krishna Nagar, <br>Andhra Pradesh, India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Ayushyaa Foods & Naturals. All rights reserved.</p>
+            <p>100% Natural • Organic • Herbal</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="modal-close" onclick="closeCart()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div class="cart-total">
+                <span>Total: ₹<span id="cartTotal">0</span></span>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Product Data
+        const products = [
+            // Foods Category
+            { id: 1, name: 'Biotin Laddu', category: 'foods', weight: '250gms', price: 199, image: 'https://z-cdn-media.chatglm.cn/files/e41c8c74-ae77-453b-9806-124c0011f0fb_Biotin%20Ladoo.jpg?auth_key=1862578071-252f44a9594e4f818475db81c37707a6-0-512795a8dce5ae0e6405c39ba502b28d' },
+            { id: 2, name: 'Biotin Laddu', category: 'foods', weight: '500gms', price: 399, image: 'https://z-cdn-media.chatglm.cn/files/e41c8c74-ae77-453b-9806-124c0011f0fb_Biotin%20Ladoo.jpg?auth_key=1862578071-252f44a9594e4f818475db81c37707a6-0-512795a8dce5ae0e6405c39ba502b28d' },
+            { id: 3, name: 'Biotin Laddu', category: 'foods', weight: '1KG', price: 799, image: 'https://z-cdn-media.chatglm.cn/files/e41c8c74-ae77-453b-9806-124c0011f0fb_Biotin%20Ladoo.jpg?auth_key=1862578071-252f44a9594e4f818475db81c37707a6-0-512795a8dce5ae0e6405c39ba502b28d' },
+            { id: 4, name: 'Nutrimix Powder', category: 'foods', weight: '½KG', price: 500, image: 'https://z-cdn-media.chatglm.cn/files/0134501f-6886-45a3-b636-ceb4181b5457_Nutrix%20Powder.jpg?auth_key=1862578235-959da37d5e5944f0b92e06c8d43560bc-0-adf882df1ce6a4ac8ebc319bb48b687c' },
+            { id: 5, name: 'Nutrimix Powder', category: 'foods', weight: '1KG', price: 1000, image: 'https://z-cdn-media.chatglm.cn/files/0134501f-6886-45a3-b636-ceb4181b5457_Nutrix%20Powder.jpg?auth_key=1862578235-959da37d5e5944f0b92e06c8d43560bc-0-adf882df1ce6a4ac8ebc319bb48b687c' },
+            { id: 6, name: 'Dry Fruit Laddu', category: 'foods', weight: '½KG', price: 550, image: 'https://z-cdn-media.chatglm.cn/files/18a1c6af-03c1-49ee-b9eb-c6fe7526f6b7_Dry%20Ladoo.jpg?auth_key=1862578370-07321fc5675d489a993d9a839f5f4464-0-c52d8b28240b2df84913c64d67167f86' },
+            { id: 7, name: 'Dry Fruit Laddu', category: 'foods', weight: '1KG', price: 1100, image: 'https://z-cdn-media.chatglm.cn/files/18a1c6af-03c1-49ee-b9eb-c6fe7526f6b7_Dry%20Ladoo.jpg?auth_key=1862578370-07321fc5675d489a993d9a839f5f4464-0-c52d8b28240b2df84913c64d67167f86' },
+            { id: 8, name: 'Organic Honey', category: 'foods', weight: '500gms', price: 450, image: 'https://z-cdn-media.chatglm.cn/files/d0c1ae67-94d4-40c3-9748-db97d9d4f3e6_Honey.jpg?auth_key=1862578620-1605f1ee6ec6403e9ffbf31830237b54-0-329b8d08622582e65472a1954bc0e753' },
+            { id: 9, name: 'Organic Honey', category: 'foods', weight: '1KG', price: 850, image: 'https://z-cdn-media.chatglm.cn/files/d0c1ae67-94d4-40c3-9748-db97d9d4f3e6_Honey.jpg?auth_key=1862578620-1605f1ee6ec6403e9ffbf31830237b54-0-329b8d08622582e65472a1954bc0e753' },
+            
+            // Naturals Category
+            { id: 10, name: 'Herbal Nourish Shampoo', category: 'naturals', weight: '200 ML', price: 199, image: 'https://z-cdn-media.chatglm.cn/files/39183170-b22f-460a-a03b-0d856f3e1edd_Shampoo.jpg?auth_key=1862578788-7ff9a7e763e44124a6b1306c8c972301-0-2cc50c71a7b9e4e18d8e58872cd6e761' },
+            { id: 11, name: 'Herbal Nourish Shampoo', category: 'naturals', weight: '500 ML', price: 499, image: 'https://z-cdn-media.chatglm.cn/files/39183170-b22f-460a-a03b-0d856f3e1edd_Shampoo.jpg?auth_key=1862578788-7ff9a7e763e44124a6b1306c8c972301-0-2cc50c71a7b9e4e18d8e58872cd6e761' },
+            { id: 12, name: 'Aloe Vera Gel', category: 'naturals', weight: '100 ML', price: 150, image: 'https://z-cdn-media.chatglm.cn/files/4b460d73-02d1-471c-8af1-a0a430a9fb69_Aloevera%20Gel.jpg?auth_key=1862578926-021d7b3979cd45ac97496f4acb8be245-0-5ad0f2932ef97ca3d8df22d3533c06ec' },
+            { id: 13, name: 'Aloe Vera Gel', category: 'naturals', weight: '200 ML', price: 250, image: 'https://z-cdn-media.chatglm.cn/files/4b460d73-02d1-471c-8af1-a0a430a9fb69_Aloevera%20Gel.jpg?auth_key=1862578926-021d7b3979cd45ac97496f4acb8be245-0-5ad0f2932ef97ca3d8df22d3533c06ec' },
+            { id: 14, name: 'Neem Face Pack', category: 'naturals', weight: '50gms', price: 199, image: 'https://z-cdn-media.chatglm.cn/files/1c3fd8aa-81bb-47d0-8e6c-718183a2f7e9_Neem%20Face%20Pack.jpg?auth_key=1862579138-c14f49ce7fa44657a56e33593dc8aa8f-0-5e41839bea7524c3575cc42fe8ac2029' },
+            { id: 15, name: 'Turmeric Soap', category: 'naturals', weight: '100gms', price: 99, image: 'https://z-cdn-media.chatglm.cn/files/f5b1a261-006a-4be0-b57e-10b4ac6410a2_Turmeric%20soap.jpg?auth_key=1862579255-182a7b38b4b846a980db8790bf486c15-0-13ab20e3a12eff4ce5b360cbbb763d46' },
+            { id: 16, name: 'Herbal Hair Oil', category: 'naturals', weight: '100 ML', price: 299, image: 'https://z-cdn-media.chatglm.cn/files/6fcb67a0-dd76-4047-9316-79d14d1ec7e2_Herbal%20Hair%20Oil.jpg?auth_key=1862579406-ed769d5e59cb41c9aa12034b61790adc-0-fcd4e0e9787c9b9086dd6ea9b3ed1d0d' },
+            { id: 17, name: 'Herbal Hair Oil', category: 'naturals', weight: '200 ML', price: 499, image: 'https://z-cdn-media.chatglm.cn/files/6fcb67a0-dd76-4047-9316-79d14d1ec7e2_Herbal%20Hair%20Oil.jpg?auth_key=1862579406-ed769d5e59cb41c9aa12034b61790adc-0-fcd4e0e9787c9b9086dd6ea9b3ed1d0d' }
+        ];
+
+        // Shopping Cart
+        let cart = [];
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts('all');
+            updateCartCount();
+        });
+
+        // Render products based on category
+        function renderProducts(category) {
+            const productsGrid = document.getElementById('productsGrid');
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(p => p.category === category);
+            
+            productsGrid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Check if product has an image or icon
+                let productImageHTML;
+                if (product.image) {
+                    productImageHTML = `<img src="${product.image}" alt="${product.name}">`;
+                } else {
+                    productImageHTML = `<span>${product.icon}</span>`;
+                }
+                
+                productCard.innerHTML = `
+                    <div class="product-image">
+                        ${productImageHTML}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-weight">${product.weight}</div>
+                        <div class="product-price">₹${product.price}</div>
+                        <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        // Filter products by category
+        function filterProducts(category) {
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Render filtered products
+            renderProducts(category);
+        }
+
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartCount();
+            showToast(`${product.name} added to cart!`);
+        }
+
+        // Update cart count
+        function updateCartCount() {
+            const cartCount = document.getElementById('cartCount');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Open cart modal
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; padding: 2rem;">Your cart is empty</p>';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name} (${item.weight})</div>
+                            <div class="cart-item-price">₹${item.price}</div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="quantity-btn" onclick="removeFromCart(${item.id})" style="margin-left: 0.5rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            updateCartTotal();
+            modal.classList.add('active');
+        }
+
+        // Close cart modal
+        function closeCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.remove('active');
+        }
+
+        // Update item quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    openCart(); // Refresh cart display
+                    updateCartCount();
+                }
+            }
+        }
+
+        // Remove item from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            openCart(); // Refresh cart display
+            updateCartCount();
+        }
+
+        // Update cart total
+        function updateCartTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = total;
+        }
+
+        // Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!');
+                return;
+            }
+            
+            // Simulate checkout process
+            showToast('Processing your order... (Demo Mode)');
+            
+            setTimeout(() => {
+                const orderId = 'AYU' + Math.random().toString(36).substr(2, 9).toUpperCase();
+                showToast(`Order placed successfully! Order ID: ${orderId}`);
+                cart = [];
+                closeCart();
+                updateCartCount();
+            }, 2000);
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('cartModal');
+            if (event.target === modal) {
+                closeCart();
+            }
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
